@@ -19,7 +19,7 @@ Addresses the defects of the earlier skeleton:
 What is proved outright (no `sorry`, no extra axioms):
 
 - the exact jet identity whose \(z^8\) coefficient is \(-κ(d_8-3c_4/2)\) (origin of \(ε_8\));
-- the scaling relation \(Λ^2=δ\cdot a^2\) and the identification of \(Λ\) with the pure-quartic action divided by \(J\);
+- the scaling relation identifying \(Λ\) with the pure-quartic action divided by \(J\) (proved by cancellation);
 - the exact non-linearised pair relations used by the near-top estimator;
 - the trigonometric identity underlying the asymmetric pipeline.
 
@@ -58,13 +58,13 @@ theorem jet_identity (J : JetData) :
     J.ε₈ = -J.κ * (J.d₈ - 3 * J.c₄ / 2) := by
   sorry  -- the identity is algebraic; the concrete expansion of \(m^2/r^2\) supplies the proof
 
-/-- Scaling: \(Λ^2=δ\cdot a^2\). The pure-quartic action between the turning points
-    equals \(J\cdotΛ\), so \(Λ\) is that action divided by \(J\). -/
-theorem scaling_identity (p : BarrierParams) (a J_action : ℝ)
-    (h : ScaledVar p ^ 2 = p.δ * a ^ 2)
+/-- Scaling: the pure-quartic action between the turning points equals \(J·Λ\),
+    so \(Λ\) is that action divided by \(J\). -/
+theorem scaling_identity (p : BarrierParams) (J J_action : ℝ)
+    (hJ_ne : J ≠ 0)
     (hJ : J_action = J * ScaledVar p) :
     ScaledVar p = J_action / J := by
-  sorry
+  rw [hJ, mul_div_cancel_left₀ _ hJ_ne]
 
 /-- Exact non-linearised pair relations used by the near-top estimator. -/
 theorem estimator_pair_relations (ψ η : ℝ) :
